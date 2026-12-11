@@ -1,0 +1,236 @@
+{
+ "Seattle": {
+  "inferred_clock_minus_utc_h": -2.9866749084249062,
+  "authors_mean": 129.62869860259613,
+  "authors_sd": 15.226741774008863,
+  "inverted_windows": {},
+  "top_matches": [
+   {
+    "r": 0.8968257936374551,
+    "window": "midnight +-3h",
+    "quantity": "norm_m+norm_s",
+    "mean": 108.59858940870392,
+    "sd": 20.104326305962314
+   },
+   {
+    "r": 0.8841663053188809,
+    "window": "dusk->dawn",
+    "quantity": "norm_m+norm_s",
+    "mean": 103.1899425688749,
+    "sd": 13.993500048624533
+   },
+   {
+    "r": 0.8790378594649041,
+    "window": "midnight +-3h",
+    "quantity": "all four abs",
+    "mean": 140.52615760144752,
+    "sd": 27.955824363890045
+   },
+   {
+    "r": 0.8570231427684456,
+    "window": "dusk->dawn",
+    "quantity": "all four abs",
+    "mean": 132.97495915427123,
+    "sd": 18.119000117214085
+   },
+   {
+    "r": 0.8556409161569581,
+    "window": "midnight +-3h",
+    "quantity": "norm_m",
+    "mean": 72.03038170515423,
+    "sd": 15.562162494407504
+   },
+   {
+    "r": 0.8440709646371768,
+    "window": "dusk->dawn",
+    "quantity": "norm_m",
+    "mean": 70.94359881583652,
+    "sd": 11.29792823132512
+   },
+   {
+    "r": 0.8223664719127464,
+    "window": "dusk->dawn",
+    "quantity": "|h_m|+|h_s|",
+    "mean": 76.96542121251544,
+    "sd": 15.49847376717669
+   },
+   {
+    "r": 0.8190247342019152,
+    "window": "dusk->dawn",
+    "quantity": "|h| total",
+    "mean": 65.36206455848878,
+    "sd": 17.27738703285659
+   },
+   {
+    "r": 0.7690704903105998,
+    "window": "midnight->dawn",
+    "quantity": "norm_m+norm_s",
+    "mean": 103.60558015828036,
+    "sd": 17.015642403578983
+   },
+   {
+    "r": 0.763182494602544,
+    "window": "midnight +-3h",
+    "quantity": "|h_m|+|h_s|",
+    "mean": 85.08583882013079,
+    "sd": 22.77570637568789
+   }
+  ]
+ },
+ "Davis": {
+  "inferred_clock_minus_utc_h": -2.9870730593607298,
+  "authors_mean": 133.0946923171233,
+  "authors_sd": 15.362045507963222,
+  "inverted_windows": {},
+  "top_matches": [
+   {
+    "r": 0.843423250266027,
+    "window": "midnight +-3h",
+    "quantity": "norm_m+norm_s",
+    "mean": 114.59715290223411,
+    "sd": 20.467883776431883
+   },
+   {
+    "r": 0.8417542669928373,
+    "window": "dusk->dawn",
+    "quantity": "|h_m|+|h_s|",
+    "mean": 81.94248610559889,
+    "sd": 10.58902102378208
+   },
+   {
+    "r": 0.8305707593398884,
+    "window": "midnight +-3h",
+    "quantity": "norm_m",
+    "mean": 75.27021792752988,
+    "sd": 16.462573252838283
+   },
+   {
+    "r": 0.8145676325065623,
+    "window": "dusk->dawn",
+    "quantity": "norm_m+norm_s",
+    "mean": 108.43622199428337,
+    "sd": 13.897178476891975
+   },
+   {
+    "r": 0.8123129272128541,
+    "window": "midnight +-3h",
+    "quantity": "all four abs",
+    "mean": 147.78844063181828,
+    "sd": 30.031072884711627
+   },
+   {
+    "r": 0.7978791998065785,
+    "window": "dusk->dawn",
+    "quantity": "norm_m",
+    "mean": 74.34679976784363,
+    "sd": 11.446277556480178
+   },
+   {
+    "r": 0.7938948121996032,
+    "window": "dusk->dawn",
+    "quantity": "|h| total",
+    "mean": 68.13367441966943,
+    "sd": 15.416204331052056
+   },
+   {
+    "r": 0.7753127972257131,
+    "window": "noon->next noon",
+    "quantity": "|h| total",
+    "mean": 68.27126773974327,
+    "sd": 13.361831666882738
+   },
+   {
+    "r": 0.7741205488290516,
+    "window": "dusk->dawn",
+    "quantity": "all four abs",
+    "mean": 139.21034896808703,
+    "sd": 19.194658363659315
+   },
+   {
+    "r": 0.7701331393009441,
+    "window": "noon->midnight",
+    "quantity": "|h| total",
+    "mean": 68.23236277980709,
+    "sd": 13.648507633209977
+   }
+  ]
+ },
+ "Ingeniero Juarez": {
+  "inferred_clock_minus_utc_h": -2.9901630789302036,
+  "authors_mean": 138.99991599029354,
+  "authors_sd": 14.796636066884508,
+  "inverted_windows": {},
+  "top_matches": [
+   {
+    "r": 0.8990267065636917,
+    "window": "noon->next noon",
+    "quantity": "|h| total",
+    "mean": 67.96728158748165,
+    "sd": 14.938840414275967
+   },
+   {
+    "r": 0.879927135084233,
+    "window": "noon->next noon",
+    "quantity": "|v|+|h|",
+    "mean": 116.17178287017022,
+    "sd": 27.277450064870433
+   },
+   {
+    "r": 0.8793532169472735,
+    "window": "noon->midnight",
+    "quantity": "norm total",
+    "mean": 90.92486701279518,
+    "sd": 21.71450354531909
+   },
+   {
+    "r": 0.8772298766455071,
+    "window": "noon->midnight",
+    "quantity": "|v|+|h|",
+    "mean": 116.1710241210163,
+    "sd": 28.23528691209276
+   },
+   {
+    "r": 0.8737367954578408,
+    "window": "noon->next noon",
+    "quantity": "norm total",
+    "mean": 90.92674018686664,
+    "sd": 21.225495228326764
+   },
+   {
+    "r": 0.8718590161713768,
+    "window": "prev dawn->dusk (daytime)",
+    "quantity": "norm total",
+    "mean": 90.62579641765808,
+    "sd": 23.227580402436498
+   },
+   {
+    "r": 0.871370953238708,
+    "window": "prev dawn->dusk (daytime)",
+    "quantity": "|h| total",
+    "mean": 68.32086346399312,
+    "sd": 16.822447703426405
+   },
+   {
+    "r": 0.8594462815118591,
+    "window": "prev dawn->dusk (daytime)",
+    "quantity": "|v|+|h|",
+    "mean": 115.64616784869152,
+    "sd": 30.45437034084986
+   },
+   {
+    "r": 0.8461771931879999,
+    "window": "noon->next noon",
+    "quantity": "|v| total",
+    "mean": 48.204501282680496,
+    "sd": 12.493543994758813
+   },
+   {
+    "r": 0.8416400203004301,
+    "window": "midnight +-3h",
+    "quantity": "norm_m",
+    "mean": 80.02158744727994,
+    "sd": 16.42659542569065
+   }
+  ]
+ }
+}

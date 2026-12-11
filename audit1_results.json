@@ -1,0 +1,65 @@
+{
+ "A1_date_weekday_match": 1.0,
+ "A2_alignment": {
+  "day0_plus_di_matches_date": true,
+  "nan_exposure_cells": 0,
+  "n_diaries": 252146,
+  "n_dates": 8068,
+  "min_per_year": 5978,
+  "max_per_year": 20170
+ },
+ "A3_positive_controls": {
+  "Super Bowl Sunday": {
+   "n": 1397,
+   "effect_min": 11.406290549447512,
+   "lo": 5.444011899600511,
+   "hi": 17.36856919929451
+  },
+  "Presidential election night": {
+   "n": 142,
+   "effect_min": 8.452281237689812,
+   "lo": -6.893571011556129,
+   "hi": 23.79813348693575
+  },
+  "Halloween": {
+   "n": 686,
+   "effect_min": 1.3163777518128077,
+   "lo": -11.79560090396256,
+   "hi": 14.428356407588177
+  },
+  "July 3 (eve of holiday)": {
+   "n": 0,
+   "skipped": true
+  },
+  "Dec 31": {
+   "n": 0,
+   "skipped": true
+  }
+ },
+ "B_pyephem_check": {
+  "vertical": {
+   "r": 0.9999999328339871,
+   "rms_diff_uGal": 0.010999718372810847,
+   "max_abs_diff_uGal": 0.03598215993392029,
+   "exposure_sd_uGal": 29.990936266351188
+  },
+  "magnitude": {
+   "r": 0.9999996877056079,
+   "rms_diff_uGal": 0.016271822576800318,
+   "max_abs_diff_uGal": 0.05475013257684225,
+   "exposure_sd_uGal": 20.554922205641322
+  },
+  "vertical_24h": {
+   "r": 0.9999999642313272,
+   "rms_diff_uGal": 0.0022442005711419983,
+   "max_abs_diff_uGal": 0.00825587283551954,
+   "exposure_sd_uGal": 8.338011740324514
+  },
+  "magnitude_24h": {
+   "r": 0.9999997125168828,
+   "rms_diff_uGal": 0.013328495093457746,
+   "max_abs_diff_uGal": 0.03786315070748003,
+   "exposure_sd_uGal": 17.480482480816736
+  }
+ }
+}

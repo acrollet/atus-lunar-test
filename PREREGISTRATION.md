@@ -68,3 +68,20 @@ Added tests in the authors' own units:
       three sites; leave-one-site-out r = 0.95-0.99), applied to all states and years.
 Also added: global-shift null, lag scan (-7..+7 d), spectrum of bedtime at 11-45 d periods,
 alternative bedtime definition, event positive controls, independent ephemeris check (PyEphem).
+
+---
+## Post hoc audit revision (2026-12-11, after code/statistical review) - NOT preregistered
+Review identified several statistical and exposure-definition issues in the initial implementation:
+  1. Per-date synodic-month shifts froze the 14.77-d spring-neap component of M (biasing null_median
+     off zero) and broke within-month smoothness of V (shrinking null_sd by ~42%). Replaced with a
+     season-matched year-month block-shift null (+-365/+-710 d + [-15,+15] d jitter) and centered p.
+  2. Date-only clustered SEs ignored multi-day serial correlation and finite-sample DoF; added
+     Driscoll-Kraay HAC SEs (14-day Bartlett kernel), year x month clustered SEs, and Student-t CIs.
+  3. 12-hour nighttime averaging of signed vertical tide (V) aliases diurnal O1 into 14.19 d and P1
+     into 365 d (explaining its negative correlation with the authors' US series); added unaliased
+     24-hour exposures (V24, M24) and evaluated P1 two-sided against +-10 min/50 uGal.
+  4. Raw BLS multi-year weights overweighted 2020-2025 due to shrinking sample sizes; added
+     year-rebalanced weights (mean 1.0 per TUYEAR) alongside raw, unweighted, and ex-2020 checks.
+  5. Added 13.66 d (Mf) and local-band spectrum checks, UTC-3 vs local-day emulator validation,
+     S3 illumination sensitivity checks (unweighted and final-activity bedtime), and persisted JSON
+     outputs for all audit scripts. All population-wide null conclusions remained unchanged.
