@@ -85,3 +85,23 @@ Review identified several statistical and exposure-definition issues in the init
   5. Added 13.66 d (Mf) and local-band spectrum checks, UTC-3 vs local-day emulator validation,
      S3 illumination sensitivity checks (unweighted and final-activity bedtime), and persisted JSON
      outputs for all audit scripts. All population-wide null conclusions remained unchanged.
+
+---
+## Erratum (2026-12-11, documentation only; no result changed) - NOT preregistered
+The text above is left as written. Two statements in it are wrong:
+  1. Deviation 1 quotes r = -0.42 / -0.43 / +0.19 (Seattle / Davis / Ingeniero Juarez) for "my
+     preregistered exposure (night-mean vertical tidal acceleration)" and r = +0.66 / +0.74 / +0.89
+     for the tidal-vector magnitude. Those are the correlations of the 24-HOUR daily means with the
+     authors' series, not of the 18:00-06:00 night means that P1 and P1b use. For the night means
+     (audit6.py, on-the-hour sampling as used at the time):
+       vertical (P1):   raw +0.56 / +0.45 / +0.12; within year-month +0.12 / +0.14 / +0.09
+       magnitude (P1b): raw +0.74 / +0.73 / +0.81; within year-month +0.77 / +0.75 / +0.81
+  2. Revision item 3 says the night-mean vertical exposure has a "negative correlation with the
+     authors' US series". It does not: against the emulated per-state series it is +0.46 raw and
+     +0.02 within year-month (median across states). The negative correlation belongs to the
+     24-hour vertical mean (V24: -0.40 raw, -0.52 within year-month).
+Consequences: P1's exposure is essentially unrelated to the authors' series in the variation the
+model identifies, so the P1 null is uninformative about their hypothesis. P1b (within-month r about
++0.75) is informative. Evaluating P1 two-sided remains reasonable, but because its exposure carries
+no sign prediction, not because it is negatively correlated. Deviation 1's choice of the magnitude
+exposure is unaffected: as a night mean it still tracks the authors' series at all three sites.

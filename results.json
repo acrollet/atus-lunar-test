@@ -21,7 +21,7 @@
   "effect_min_per_SD": -0.19490372404317355,
   "exposure_sd": 30.319801747240877,
   "two_sided_refute": true,
-  "note": "12h night-mean signed vertical tide aliases diurnal O1 into 14.19d and correlates negatively with authors' US series; two-sided +-10 threshold applied.",
+  "note": "12h night-mean signed vertical tide aliases diurnal O1 into 14.19d and is essentially uncorrelated with the authors' series within year-month (audit6.py), so it carries no sign prediction; two-sided +-10 threshold applied.",
   "p_holm": 0.991504247876062,
   "verdict": "refuted (CI excludes +-10)"
  },

@@ -1,0 +1,191 @@
+{
+ "sites": {
+  "Seattle": {
+   "n_days": 2184,
+   "authors_sd_raw": 15.223255399200943,
+   "authors_sd_within_year_month": 11.704294628087945,
+   "authors_median_within_month_range": 39.019312500000005,
+   "correlations": {
+    "on_the_hour": {
+     "vertical_night": {
+      "raw": 0.5591195545547101,
+      "within_year_month": 0.11929150802001669
+     },
+     "magnitude_night": {
+      "raw": 0.7412530019506498,
+      "within_year_month": 0.7734519369398284
+     },
+     "vertical_24h": {
+      "raw": -0.4217450050915245,
+      "within_year_month": -0.5760654985762993
+     },
+     "magnitude_24h": {
+      "raw": 0.6573504698592186,
+      "within_year_month": 0.8128064555912943
+     }
+    },
+    "mid_hour": {
+     "vertical_night": {
+      "raw": 0.5665044919693737,
+      "within_year_month": 0.11680214131924171
+     },
+     "magnitude_night": {
+      "raw": 0.7415038798108533,
+      "within_year_month": 0.7698824130280965
+     },
+     "vertical_24h": {
+      "raw": -0.42360136074080496,
+      "within_year_month": -0.5786510036407628
+     },
+     "magnitude_24h": {
+      "raw": 0.6590519701665836,
+      "within_year_month": 0.8148789681494119
+     }
+    }
+   }
+  },
+  "Davis": {
+   "n_days": 730,
+   "authors_sd_raw": 15.351519953107777,
+   "authors_sd_within_year_month": 13.358162752566587,
+   "authors_median_within_month_range": 43.9958333,
+   "correlations": {
+    "on_the_hour": {
+     "vertical_night": {
+      "raw": 0.4538832351163157,
+      "within_year_month": 0.13749497886570747
+     },
+     "magnitude_night": {
+      "raw": 0.7348085523480524,
+      "within_year_month": 0.7500419875314572
+     },
+     "vertical_24h": {
+      "raw": -0.429239823431249,
+      "within_year_month": -0.5192890033809723
+     },
+     "magnitude_24h": {
+      "raw": 0.7350877376585258,
+      "within_year_month": 0.838894176994262
+     }
+    },
+    "mid_hour": {
+     "vertical_night": {
+      "raw": 0.4581202331994166,
+      "within_year_month": 0.13276311948733877
+     },
+     "magnitude_night": {
+      "raw": 0.7333499441592862,
+      "within_year_month": 0.746159557386785
+     },
+     "vertical_24h": {
+      "raw": -0.4457418906573165,
+      "within_year_month": -0.5382936314152085
+     },
+     "magnitude_24h": {
+      "raw": 0.7366354269222773,
+      "within_year_month": 0.8407875865545157
+     }
+    }
+   }
+  },
+  "Ingeniero Juarez": {
+   "n_days": 2555,
+   "authors_sd_raw": 14.793740160003484,
+   "authors_sd_within_year_month": 14.652140480445125,
+   "authors_median_within_month_range": 50.32585625,
+   "correlations": {
+    "on_the_hour": {
+     "vertical_night": {
+      "raw": 0.11513686223899196,
+      "within_year_month": 0.09151795867358926
+     },
+     "magnitude_night": {
+      "raw": 0.808769731298281,
+      "within_year_month": 0.8111038527386155
+     },
+     "vertical_24h": {
+      "raw": 0.19330321586654084,
+      "within_year_month": 0.1954447669583209
+     },
+     "magnitude_24h": {
+      "raw": 0.8885600211698385,
+      "within_year_month": 0.8969680154220103
+     }
+    },
+    "mid_hour": {
+     "vertical_night": {
+      "raw": 0.12153594173817395,
+      "within_year_month": 0.0978723332588815
+     },
+     "magnitude_night": {
+      "raw": 0.8028958142765851,
+      "within_year_month": 0.8050312805135698
+     },
+     "vertical_24h": {
+      "raw": 0.15352425570577774,
+      "within_year_month": 0.15139946263014684
+     },
+     "magnitude_24h": {
+      "raw": 0.8901853829334617,
+      "within_year_month": 0.8986146250347412
+     }
+    }
+   }
+  }
+ },
+ "per_state_vs_emulated_2003_2025": {
+  "V": {
+   "raw": {
+    "median": 0.4632998527004169,
+    "min": 0.44189000426559955,
+    "max": 0.5227266699281166
+   },
+   "within_year_month": {
+    "median": 0.01751986659403307,
+    "min": -0.0796411306700623,
+    "max": 0.25217480433536404
+   }
+  },
+  "M": {
+   "raw": {
+    "median": 0.7130086800482074,
+    "min": 0.6912933115022276,
+    "max": 0.8284679202861667
+   },
+   "within_year_month": {
+    "median": 0.7429691137368236,
+    "min": 0.714042514175823,
+    "max": 0.8591156886399053
+   }
+  },
+  "V24": {
+   "raw": {
+    "median": -0.4049387080737357,
+    "min": -0.44263404866264444,
+    "max": 0.11031656635324982
+   },
+   "within_year_month": {
+    "median": -0.5180916032746323,
+    "min": -0.5679089807952735,
+    "max": 0.09635058217735588
+   }
+  },
+  "M24": {
+   "raw": {
+    "median": 0.7365203297382752,
+    "min": 0.6783031277721635,
+    "max": 0.8556184575218936
+   },
+   "within_year_month": {
+    "median": 0.8670612649157006,
+    "min": 0.8652226056515788,
+    "max": 0.9151601038707812
+   }
+  }
+ },
+ "emulated_sd_within_year_month": {
+  "median": 12.766218645841999,
+  "min": 11.11827158989583,
+  "max": 14.102555785315692
+ }
+}

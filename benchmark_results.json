@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "units": "minutes of sleep-onset delay per 50 uGal of the authors' mean_Total_C",
+  "se": "cluster-robust by night; no serial-correlation correction",
+  "min_cohort_size": 10
+ },
+ "seattle_meta": {
+  "n_nights": 4741,
+  "n_recordings": 116,
+  "cohort_sizes": {
+   "AW2020": 13,
+   "AW2024": 6,
+   "SS2020": 32,
+   "SS2023": 7,
+   "SS2024": 58
+  },
+  "cohorts_analyzed": [
+   "AW2020",
+   "SS2020",
+   "SS2024"
+  ],
+  "median_within_recording_gravity_range_uGal": 36.894499999999994
+ },
+ "seattle_gravity": {
+  "cohorts with >= 10 participants": {
+   "person FE + weekend": {
+    "effect": 24.526867576862017,
+    "lo": 15.39541440500082,
+    "hi": 33.65832074872321,
+    "se": 4.632886126288862,
+    "n": 4212,
+    "n_recordings": 103,
+    "n_nights": 217,
+    "gravity_sd_after_fe": 11.158849363852717
+   },
+   "person FE + day-of-week FE": {
+    "effect": 24.70698749826861,
+    "lo": 15.582515880840855,
+    "hi": 33.83145911569637,
+    "se": 4.62934400149603,
+    "n": 4212,
+    "n_recordings": 103,
+    "n_nights": 217,
+    "gravity_sd_after_fe": 11.149321712151895
+   },
+   "person FE + day-of-week + year-month FE (ATUS-style)": {
+    "effect": 23.734497524141737,
+    "lo": 14.223662672552177,
+    "hi": 33.245332375731294,
+    "se": 4.825367222944746,
+    "n": 4212,
+    "n_recordings": 103,
+    "n_nights": 217,
+    "gravity_sd_after_fe": 10.801259630256093
+   },
+   "ATUS-style + moon illumination": {
+    "effect": 22.36755272865628,
+    "lo": 12.940401904655854,
+    "hi": 31.7947035526567,
+    "se": 4.782909734184425,
+    "n": 4212,
+    "n_recordings": 103,
+    "n_nights": 217,
+    "gravity_sd_after_fe": 10.801259630256093,
+    "illumination_full_vs_new_min": {
+     "effect": -8.470024264016,
+     "lo": -15.726488396715098,
+     "hi": -1.2135601313169062,
+     "se": 3.6816015341227644
+    }
+   }
+  },
+  "all cohorts": {
+   "person FE + weekend": {
+    "effect": 16.024280984598864,
+    "lo": 6.500935162582071,
+    "hi": 25.547626806615657,
+    "se": 4.842558313194166,
+    "n": 4741,
+    "n_recordings": 116,
+    "n_nights": 360,
+    "gravity_sd_after_fe": 11.002470693992173
+   },
+   "person FE + day-of-week FE": {
+    "effect": 16.13837378814621,
+    "lo": 6.62599615359806,
+    "hi": 25.65075142269436,
+    "se": 4.836981062467415,
+    "n": 4741,
+    "n_recordings": 116,
+    "n_nights": 360,
+    "gravity_sd_after_fe": 10.995753812246297
+   },
+   "person FE + day-of-week + year-month FE (ATUS-style)": {
+    "effect": 13.985187915011508,
+    "lo": 3.9863613922752554,
+    "hi": 23.98401443774776,
+    "se": 5.084337102189648,
+    "n": 4741,
+    "n_recordings": 116,
+    "n_nights": 360,
+    "gravity_sd_after_fe": 10.654096645811043
+   },
+   "ATUS-style + moon illumination": {
+    "effect": 12.780354941239386,
+    "lo": 2.875944763846992,
+    "hi": 22.68476511863178,
+    "se": 5.036327015546645,
+    "n": 4741,
+    "n_recordings": 116,
+    "n_nights": 360,
+    "gravity_sd_after_fe": 10.654096645811045,
+    "illumination_full_vs_new_min": {
+     "effect": -10.967838138323051,
+     "lo": -18.269422919066503,
+     "hi": -3.6662533575795986,
+     "se": 3.7128075300738415
+    }
+   }
+  }
+ },
+ "seattle_gravity_by_cohort": {
+  "AW2020": {
+   "effect": 16.893858403265956,
+   "lo": -13.481720612107095,
+   "hi": 47.26943741863901,
+   "se": 14.851916082977521,
+   "n": 363,
+   "n_recordings": 13,
+   "n_nights": 30,
+   "gravity_sd_after_fe": 10.499215630291188
+  },
+  "AW2024": {
+   "effect": -12.217081439288862,
+   "lo": -63.51282916169413,
+   "hi": 39.07866628311641,
+   "se": 25.80777520276525,
+   "n": 158,
+   "n_recordings": 6,
+   "n_nights": 88,
+   "gravity_sd_after_fe": 12.209182573178667
+  },
+  "SS2020": {
+   "effect": 20.54567443540623,
+   "lo": 3.3429087616746576,
+   "hi": 37.7484401091378,
+   "se": 8.633570968632473,
+   "n": 1223,
+   "n_recordings": 32,
+   "n_nights": 75,
+   "gravity_sd_after_fe": 11.040116687242174
+  },
+  "SS2023": {
+   "effect": -119.09275320154633,
+   "lo": -175.45571541932665,
+   "hi": -62.729790983766016,
+   "se": 28.11289564905391,
+   "n": 371,
+   "n_recordings": 7,
+   "n_nights": 55,
+   "gravity_sd_after_fe": 8.244340776643059
+  },
+  "SS2024": {
+   "effect": 27.82655372580992,
+   "lo": 16.846647404303038,
+   "hi": 38.8064600473168,
+   "se": 5.541022669210965,
+   "n": 2626,
+   "n_recordings": 58,
+   "n_nights": 112,
+   "gravity_sd_after_fe": 11.274429964937251
+  }
+ },
+ "seattle_illumination": {
+  "cohorts with >= 10 participants": {
+   "effect": -11.672904664628238,
+   "lo": -18.664612168627695,
+   "hi": -4.68119716062878,
+   "se": 3.5472760013887945,
+   "n": 4212,
+   "n_recordings": 103,
+   "n_nights": 217,
+   "corr_gravity_illumination": -0.150538347847101
+  },
+  "all cohorts": {
+   "effect": -13.425474446688046,
+   "lo": -20.294684580450316,
+   "hi": -6.5562643129257765,
+   "se": 3.492947884075003,
+   "n": 4741,
+   "n_recordings": 116,
+   "n_nights": 360,
+   "corr_gravity_illumination": -0.10761636466916183
+  }
+ },
+ "toba_qom_gravity": {
+  "all cohorts": {
+   "effect": -10.779520817942084,
+   "lo": -21.917349416022134,
+   "hi": 0.3583077801379655,
+   "se": 5.66083628413325,
+   "n": 7850,
+   "n_recordings": 192,
+   "n_nights": 316,
+   "gravity_sd_after_fe": 13.885988749009664
+  },
+  "excluding Spring2017 (as the authors do)": {
+   "effect": -10.880285320907351,
+   "lo": -22.457377533246504,
+   "hi": 0.6968068914318006,
+   "se": 5.8810731038826844,
+   "n": 7556,
+   "n_recordings": 183,
+   "n_nights": 279,
+   "gravity_sd_after_fe": 13.840656810726745
+  }
+ },
+ "toba_qom_gravity_by_cohort": {
+  "Fall-Winter2016": {
+   "effect": -6.917623263456941,
+   "lo": -41.30861186648366,
+   "hi": 27.473365339569778,
+   "se": 16.86234952938984,
+   "n": 1002,
+   "n_recordings": 32,
+   "n_nights": 32,
+   "gravity_sd_after_fe": 14.46146329853908
+  },
+  "Fall-Winter2023": {
+   "effect": -22.784422675431397,
+   "lo": -63.51640910760928,
+   "hi": 17.94756375674648,
+   "se": 20.268953199465773,
+   "n": 886,
+   "n_recordings": 20,
+   "n_nights": 50,
+   "gravity_sd_after_fe": 11.416405589477923
+  },
+  "Fall-Winter2024": {
+   "effect": -4.326255934873062,
+   "lo": -35.58858538695893,
+   "hi": 26.936073517212805,
+   "se": 15.57211704653681,
+   "n": 1945,
+   "n_recordings": 44,
+   "n_nights": 52,
+   "gravity_sd_after_fe": 12.500338751982534
+  },
+  "Spring2017": {
+   "effect": -8.077971826858766,
+   "lo": -43.76190130710702,
+   "hi": 27.605957653389485,
+   "se": 17.59481042939697,
+   "n": 294,
+   "n_recordings": 9,
+   "n_nights": 37,
+   "gravity_sd_after_fe": 14.905001863537056
+  },
+  "Spring2018": {
+   "effect": -34.52603224528258,
+   "lo": -57.22996836037147,
+   "hi": -11.822096130193687,
+   "se": 11.34222800915576,
+   "n": 1203,
+   "n_recordings": 25,
+   "n_nights": 59,
+   "gravity_sd_after_fe": 14.160235231738103
+  },
+  "Spring2023": {
+   "effect": -6.891836920520566,
+   "lo": -27.588657435288297,
+   "hi": 13.804983594247167,
+   "se": 10.335669171589931,
+   "n": 2057,
+   "n_recordings": 45,
+   "n_nights": 58,
+   "gravity_sd_after_fe": 14.25888952349324
+  },
+  "Summer2024": {
+   "effect": 8.607457221477576,
+   "lo": -12.667006424164038,
+   "hi": 29.881920867119188,
+   "se": 10.368528723383978,
+   "n": 463,
+   "n_recordings": 17,
+   "n_nights": 28,
+   "gravity_sd_after_fe": 18.202828775269303
+  }
+ }
+}
