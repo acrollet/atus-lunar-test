@@ -182,13 +182,13 @@ class Model:
         return float(b[0]), se, df
 
     def block_surrogate_null(self, G, st, y_r, B=2000, rng=None, batch=100):
-        """Season-matched year-month block-shift surrogate null.
+        """Contiguous year-month block-shift surrogate null.
 
-        Each calendar year-month block receives an independent shift of +-1 or +-2 years
-        (+-365 or +-710 d) plus uniform jitter in [-15, +15] days (max |shift| = 725 d).
-        This preserves within-month temporal smoothness, serial correlation, and year-month
-        FE variance absorption while completely randomizing all lunar cycles (including 14.77 d
-        spring-neap and 29.53 d synodic).
+        Each calendar year-month block receives an independent shift drawn uniformly from
+        [-725, -15] U [15, 725] days. Keeping each month as a contiguous ~30-day block
+        preserves within-month temporal smoothness, serial correlation, and year-month FE
+        variance absorption across all exposures (including V24) while randomizing all lunar
+        cycles and avoiding within-month seasonal-slope leakage.
         """
         if rng is None:
             rng = np.random.default_rng(20261211)
@@ -196,9 +196,9 @@ class Model:
         clipped = False
         for b0 in range(0, B, batch):
             nb = min(batch, B - b0)
-            base = rng.choice(np.array([-710, -365, 365, 710]), size=(nb, self.n_ym))
-            jit = rng.integers(-15, 16, size=(nb, self.n_ym))
-            sh = base + jit
+            mag = rng.integers(15, 726, size=(nb, self.n_ym))
+            sgn = rng.choice(np.array([-1, 1]), size=(nb, self.n_ym))
+            sh = mag * sgn
             S = sh[:, self.ym_codes]
             gi = self.di[None, :] + S
             if gi.min() < 0 or gi.max() >= G.shape[1]:

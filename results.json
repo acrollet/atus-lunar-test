@@ -11,18 +11,18 @@
   "se_date_cluster": 0.7901219847974729,
   "se_ym_cluster": 0.7800021614351751,
   "p_hac": 0.6888218880401515,
-  "null_median": 0.059317843224689,
-  "null_sd": 0.7690844692138036,
+  "null_median": 0.046456732839369866,
+  "null_sd": 0.7915193831665125,
   "null_mid95": [
-   -1.4961615766824419,
-   1.5724627359376169
+   -1.5205405616090695,
+   1.5851142416280852
   ],
-  "p_surrogate": 0.6221889055472264,
+  "p_surrogate": 0.6316841579210395,
   "effect_min_per_SD": -0.19490372404317355,
   "exposure_sd": 30.319801747240877,
   "two_sided_refute": true,
   "note": "12h night-mean signed vertical tide aliases diurnal O1 into 14.19d and correlates negatively with authors' US series; two-sided +-10 threshold applied.",
-  "p_holm": 0.991504247876062,
+  "p_holm": 0.993503248375812,
   "verdict": "refuted (CI excludes +-10)"
  },
  "P1b magnitude (deviation 1, 12h night)": {
@@ -37,17 +37,17 @@
   "se_date_cluster": 0.6127845887222713,
   "se_ym_cluster": 0.6439303638206354,
   "p_hac": 0.5099466082562113,
-  "null_median": 0.0057559899769728745,
-  "null_sd": 0.6196997161606055,
+  "null_median": 0.008820576647470598,
+  "null_sd": 0.6125525173147709,
   "null_mid95": [
-   -1.23311212438953,
-   1.2420322542212987
+   -1.233532077378254,
+   1.1848963986901822
   ],
-  "p_surrogate": 0.495752123938031,
+  "p_surrogate": 0.496751624187906,
   "effect_min_per_SD": -0.17796704717913311,
   "exposure_sd": 21.77012179289448,
   "two_sided_refute": false,
-  "p_holm": 0.991504247876062,
+  "p_holm": 0.993503248375812,
   "verdict": "refuted (CI excludes +10)"
  },
  "A_V24 vertical (24h unaliased)": {
@@ -62,13 +62,13 @@
   "se_date_cluster": 4.4296544033547,
   "se_ym_cluster": 4.362228756351324,
   "p_hac": 0.7990745961707864,
-  "null_median": 2.184104047526569,
-  "null_sd": 4.379858566309568,
+  "null_median": 0.9411526244107978,
+  "null_sd": 4.4105288202018995,
   "null_mid95": [
-   -6.520275782767773,
-   10.679008964718104
+   -7.696553505291872,
+   9.349604039558237
   ],
-  "p_surrogate": 0.8050974512743628,
+  "p_surrogate": 0.9695152423788106,
   "effect_min_per_SD": 0.17397627954047823,
   "exposure_sd": 7.989580738848754,
   "two_sided_refute": true
@@ -85,13 +85,13 @@
   "se_date_cluster": 0.7233886793163675,
   "se_ym_cluster": 0.7680787081210153,
   "p_hac": 0.3417458493912784,
-  "null_median": -0.03154889232116776,
-  "null_sd": 0.7346619527346913,
+  "null_median": 0.0150477131527579,
+  "null_sd": 0.7247005376134247,
   "null_mid95": [
-   -1.4818160858091416,
-   1.4012651231050093
+   -1.414372760230039,
+   1.5085524279036697
   ],
-  "p_surrogate": 0.36231884057971014,
+  "p_surrogate": 0.30434782608695654,
   "effect_min_per_SD": -0.2530233164377431,
   "exposure_sd": 17.795489961576738,
   "two_sided_refute": false
