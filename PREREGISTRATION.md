@@ -1,0 +1,70 @@
+# Preregistration: lunar gravity and sleep onset in the American Time Use Survey
+
+Written before any ATUS data were downloaded or inspected.
+
+## Hypothesis under test
+Rodríguez Ferrante et al. (PNAS 2026): sleep onset is later when daily-mean lunisolar
+gravitational deviation is higher. Our rerun of their data found ~+25 min
+(highest vs lowest gravity night of a recording, ~50 uGal swing) in Seattle only.
+
+## Data
+ATUS multi-year microdata 2003-2025 (Activity + Respondent files).
+Unit: one respondent-diary. Diary day runs 4:00 to 4:00.
+
+## Outcome
+Sleep onset = start time of the first sleep episode (activity code 010101, "Sleeping")
+that begins between 18:00 on the diary day and 04:00 the next morning, expressed as
+hours after 18:00. Diaries with no such episode are excluded.
+Exclusions: diaries flagged by BLS as unusable are not in the public files;
+additionally drop onsets that begin exactly at 04:00 (diary boundary artifact).
+
+## Exposure
+Daily-mean total tidal gravity deviation (lunar + solar) at the population-weighted
+centroid of the respondent's state, on the night of the diary date (18:00 diary day to
+06:00 next day, local time), computed from lunar/solar ephemerides with a standard
+Love-number-free tidal formula (only the time course matters; units uGal).
+Also computed: lunar illumination fraction and moon phase angle at local midnight.
+
+## Primary test (P1)
+OLS of onset on standardized gravity, with fixed effects for year x month, day of week,
+holiday indicator, state, and controls for age, sex, employment status, presence of
+children; respondent weights (TUFNWGTP / TU20FWGT). Effect reported as minutes per
+50 uGal. Inference: surrogate-date null - replace each respondent's gravity by the
+value on a date shifted by a random whole number of synodic months (+-1..+-24, same
+for all respondents sharing a diary date), 2,000 draws; two-sided p.
+Prediction: positive effect. PNAS-consistent if >= +10 min per 50 uGal and p < 0.05.
+Refutation: 95% interval excludes +10 min.
+
+## Secondary tests
+S1. 15-day (semilunar) component: cosinor on moon age with periods 29.53 d and 14.77 d;
+    predicted non-zero 14.77-d amplitude if gravity (not light) is the cue.
+S2. Gravity effect holding moon phase fixed: same as P1 but add 12 moon-phase bins as
+    fixed effects. If gravity is the cue, the effect survives.
+S3. Moonlight: effect of illumination, restricted to the same model.
+S4. Subgroup: age 18-25 (closest to Seattle students).
+
+## Decision rule
+Report all results regardless of outcome. Multiple-comparison note: P1 is the only
+confirmatory test; S1-S4 are exploratory.
+
+---
+## Deviation 1 (added 2026-12-11 ~13:15 UTC, before any ATUS sleep outcome was computed or inspected)
+My preregistered exposure (night-mean vertical tidal acceleration) correlates only r = -0.42 (Seattle),
+-0.43 (Davis) and +0.19 (Ingeniero Juarez) with the authors' published daily gravity series
+(Data_S4, mean_Total_C), whose computation code is not public. The closest physically defined
+quantity found is the daily mean MAGNITUDE of the combined lunar+solar tidal acceleration vector
+(r = +0.66, +0.74, +0.89). Because the test is of the authors' hypothesis, I add:
+  P1b: identical to P1 with exposure = night-mean (18:00-06:00 local) tidal-vector magnitude.
+P1 (vertical) and P1b (magnitude) are both reported; neither is privileged after seeing results.
+Holm correction across the two is applied to the confirmatory p-values.
+
+---
+## Post hoc audit (2026-12-11, after results were seen) - NOT preregistered
+Audit found that neither preregistered exposure matches the authors' published gravity series
+(their series carries a ~13.6 uGal annual component in Seattle and a weaker spring-neap term).
+Added tests in the authors' own units:
+  T1: authors' actual Seattle series as exposure for all diaries on 2020-2025 dates.
+  T2: emulator of their series (linear in tidal basis terms; out-of-sample r = 0.99 at each of their
+      three sites; leave-one-site-out r = 0.95-0.99), applied to all states and years.
+Also added: global-shift null, lag scan (-7..+7 d), spectrum of bedtime at 11-45 d periods,
+alternative bedtime definition, event positive controls, independent ephemeris check (PyEphem).
