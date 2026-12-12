@@ -4,8 +4,10 @@
 Within-person regressions of nightly actigraphic sleep onset (Start_Time) on the authors' daily
 gravity series (mean_Total_C) in minutes per 50 uGal, under progressively ATUS-like controls
 (including annual harmonics, year x month FE, and moon illumination), plus standalone Full-vs-New
-Moon illumination contrasts. Reports Driscoll-Kraay HAC (L=14, primary 95% CI), lag-0 night-clustered,
-and subject-clustered (ID) SEs with finite-sample DoF scaling. Writes benchmark_results.json."""
+Moon illumination contrasts. The primary 95% CI is two-way clustered by subject (ID) and night
+(Cameron-Gelbach-Miller): repeated nights from the same person are the dominant dependence in actigraphy,
+and nights are shared across people. Driscoll-Kraay HAC (L=14), lag-0 night-clustered, and subject-clustered
+SEs are also reported, all with finite-sample DoF scaling. Writes benchmark_results.json."""
 import json
 import numpy as np
 import pandas as pd
@@ -24,12 +26,13 @@ def dummies(s):
 
 def fe_fit(df, xcols, fes, scale, hac_lags=14):
     """OLS of Start_Time on xcols after partialling out `fes` (categorical or numeric).
-    Returns Driscoll-Kraay HAC (primary lo/hi), night-clustered (lag-0), and subject-clustered SEs."""
+    Returns two-way subject x night clustered SEs (primary lo/hi), plus Driscoll-Kraay HAC,
+    night-clustered (lag-0), and subject-clustered SEs."""
     y = df.Start_Time.to_numpy(dtype=float)
     X = df[xcols].to_numpy(dtype=float)
     parts = [np.ones((len(df), 1))]
     for f in fes:
-        if np.issubdtype(df[f].dtype, np.number):
+        if pd.api.types.is_numeric_dtype(df[f]):
             parts.append(df[f].to_numpy(dtype=float)[:, None])
         else:
             D = dummies(df[f])
@@ -66,23 +69,36 @@ def fe_fit(df, xcols, fes, scale, hac_lags=14):
             meat = G.T @ G
             ng = len(uni)
         Vc = XtXi @ meat @ XtXi * (ng / max(ng - 1.0, 1.0)) * dof_adj
-        return np.sqrt(np.maximum(np.diag(Vc), 0.0)), ng
+        return Vc, ng
 
-    se_hac, n_nights = vcov_cluster("night", lags=hac_lags)
-    se_date, _ = vcov_cluster("night", lags=0)
-    se_id, n_subjects = vcov_cluster("ID", lags=0)
+    se = lambda V: np.sqrt(np.maximum(np.diag(V), 0.0))
+    V_hac, n_nights = vcov_cluster("night", lags=hac_lags)
+    V_date, _ = vcov_cluster("night", lags=0)
+    V_id, n_subjects = vcov_cluster("ID", lags=0)
+    # Two-way (Cameron-Gelbach-Miller): subject + night - intersection. With one row per subject-night
+    # the intersection is the heteroskedasticity-robust (HC) term.
+    V_hc = XtXi @ (sc.T @ sc) @ XtXi * (n / max(n - 1.0, 1.0)) * dof_adj
+    V_tw = V_id + V_date - V_hc
+    se_hac, se_date, se_id, se_tw = se(V_hac), se(V_date), se(V_id), se(V_tw)
+    df_tw = max(min(n_subjects, n_nights) - 1, 1)
 
     tc_n = core.t_crit(n_nights - 1)
+    tc_tw = core.t_crit(df_tw)
     out = {}
     for i, c in enumerate(xcols):
         eff = float(b[i] * scale[i])
         sh = float(se_hac[i] * scale[i])
         sd = float(se_date[i] * scale[i])
         si = float(se_id[i] * scale[i])
+        st = float(se_tw[i] * scale[i])
         out[c] = dict(
             effect=eff,
-            lo=float(eff - tc_n * sh),
-            hi=float(eff + tc_n * sh),
+            lo=float(eff - tc_tw * st),
+            hi=float(eff + tc_tw * st),
+            se_twoway=st,
+            p_twoway=float(2.0 * stats.t.sf(abs(eff / st), df_tw)) if st > 0 else 1.0,
+            lo_hac=float(eff - tc_n * sh),
+            hi_hac=float(eff + tc_n * sh),
             lo_date=float(eff - tc_n * sd),
             hi_date=float(eff + tc_n * sd),
             se_hac=sh,
@@ -145,8 +161,8 @@ def gravity_specs(df):
 def show(tag, r, unit="min/50uGal"):
     print(
         f"   {tag:56s} n={r['n']:5d}: {r['effect']:+7.2f} {unit} "
-        f"(95% HAC CI {r['lo']:+.2f} to {r['hi']:+.2f}; "
-        f"se_hac={r['se_hac']:.2f}, se_date={r['se_date_cluster']:.2f}, se_id={r['se_subject_cluster']:.2f})"
+        f"(95% CI two-way {r['lo']:+.2f} to {r['hi']:+.2f}, p={r['p_twoway']:.3f}; "
+        f"se_tw={r['se_twoway']:.2f}, se_hac={r['se_hac']:.2f}, se_date={r['se_date_cluster']:.2f}, se_id={r['se_subject_cluster']:.2f})"
     )
 
 
@@ -154,7 +170,7 @@ def main():
     OUT = dict(
         meta=dict(
             units="minutes of sleep-onset delay per 50 uGal of the authors' mean_Total_C",
-            se="Driscoll-Kraay HAC (L=14, primary lo/hi), lag-0 night-clustered (lo_date/hi_date), and subject-clustered (ID)",
+            se="two-way subject x night clustered (primary lo/hi, t with min(G)-1 df); also Driscoll-Kraay HAC (L=14, lo_hac/hi_hac), lag-0 night-clustered (lo_date/hi_date), and subject-clustered (ID)",
             min_cohort_size=MIN_COHORT,
         )
     )

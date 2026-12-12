@@ -80,7 +80,7 @@ def main():
          aud["F emulated authors' series"]["lo"],
          aud["F emulated authors' series"]["hi"], C_NAT, "D"),
 
-        ("header", "ATUS subgroups & authors' CSV (2020–2025)"),
+        ("header", "ATUS subgroup (2003–2025) & authors' CSV (2020–2025)"),
         ("item", "T2b: ages 18–25 (n=17,457)",
          aud["T2b ages 18-25"]["effect"],
          aud["T2b ages 18-25"]["lo"],
@@ -99,7 +99,7 @@ def main():
          aud["T1 authors' actual series, WA only, 2020-25"]["hi"], C_SUB, "o"),
     ]
 
-    axA.axvspan(10, 32, color=C_REF, alpha=0.06, zorder=0)
+    axA.axvspan(10, 41, color=C_REF, alpha=0.06, zorder=0)
     axA.axvline(0, color="#666666", lw=1.0, ls="--", zorder=1)
     axA.axvline(10, color=C_REF, lw=1.1, ls=":", zorder=1)
 
@@ -119,15 +119,15 @@ def main():
         y_labels.append(lab)
         axA.plot([lo, hi], [y_cur, y_cur], color=col, lw=2.0, solid_capstyle="round", zorder=3)
         axA.scatter([eff], [y_cur], color=col, marker=mk, s=38, zorder=4, edgecolors="white", linewidths=0.5)
-        axA.text(33.2, y_cur, f"{eff:+.1f} [{lo:+.1f}, {hi:+.1f}]", fontsize=8.0,
+        axA.text(42.5, y_cur, f"{eff:+.1f} [{lo:+.1f}, {hi:+.1f}]", fontsize=8.0,
                  va="center", ha="left", color="#333333", family="monospace")
 
     axA.set_yticks(y_pos)
     axA.set_yticklabels(y_labels, fontsize=8.8)
-    axA.set_xlim(-27, 54)
-    axA.set_xticks([-20, -10, 0, 10, 20, 30])
+    axA.set_xlim(-27, 63)
+    axA.set_xticks([-20, -10, 0, 10, 20, 30, 40])
     axA.set_ylim(-0.8, len(rows) - 0.1)
-    axA.set_xlabel("Sleep onset shift (min per 50 uGal, 95% HAC CI)", fontsize=9.5, labelpad=6)
+    axA.set_xlabel("Sleep onset shift (min per 50 uGal; 95% CI: subject × night clustered for PNAS cohorts, HAC for ATUS)", fontsize=9.0, labelpad=6)
     axA.text(10.8, 9.5, "Refutation\ncutoff (+10)", fontsize=8.0,
              color=C_REF, va="center", ha="left", fontweight="bold")
     axA.set_title("A. Sleep onset vs. tidal gravity (PNAS 2026 vs. ATUS)", loc="left",
