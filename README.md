@@ -235,3 +235,7 @@ updated and re-run:
 Code and documentation in this repository are released under the MIT License (see `LICENSE`). The ATUS
 microdata (U.S. Bureau of Labor Statistics) and the authors' data files (`guadarf/Lunar-gravity-sleep`) are
 not included and remain under their own terms.
+
+## Authorship disclosure
+
+All code and text in this repository was AI generated. This was created for personal interest, and no guarantee of accuracy or correctness is offered or implied.
