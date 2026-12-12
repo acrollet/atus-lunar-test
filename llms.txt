@@ -1,0 +1,128 @@
+# ATUS Test of "Sleep timing is associated with lunar gravity" (PNAS 2026)
+
+> Empirical test of Rodríguez Ferrante et al. (PNAS 2026) using 252,146 US sleep diaries from the BLS American Time Use Survey (ATUS, 2003–2025, 8,068 diary dates), physical lunisolar tidal ephemerides, and the authors' public actigraphy and daily gravity datasets (`guadarf/Lunar-gravity-sleep`). Population-wide ATUS estimates are near zero (`-0.06` to `-0.71 min / 50 uGal` on the informative national measures), with 95% Driscoll-Kraay HAC confidence intervals excluding the preregistered `+10 min / 50 uGal` threshold.
+
+## Authorship Disclosure
+
+All code and text in this repository was AI generated. This was created for personal interest, and no guarantee of accuracy or correctness is offered or implied.
+
+## Preregistration & Provenance
+
+- File: `PREREGISTRATION.md`
+- Pre-deviation SHA-256 (everything above the first `---`, written 12:47 UTC 11 Dec 2026 before ATUS download):
+  `ca79023051a53b84e75824c9e96331bc8a4ce5ef07e7a70d25c1c7fd9574ad19`
+- Hash verification command:
+  `sed '/^---$/,$d' PREREGISTRATION.md | sed '$d' | sha256sum` (or `shasum -a 256` on macOS)
+- Provenance limit: The hash fixes the text, not the timestamp. Initial commit `d3206b3` (13:57 UTC 11 Dec 2026) already contains `results.json`, so git history cannot independently prove the pre-outcome timing.
+- Specification timeline:
+  - `P1` (12h night-mean signed vertical tidal acceleration): preregistered; later found via `audit6.py` to have near-zero within-year-month correlation (`r = +0.02` median across states, `+0.10` to `+0.13` at the authors' three sites) with the authors' `mean_Total_C` series, making its null uninformative about their claim.
+  - `P1b` (12h night-mean tidal vector magnitude): added in Deviation 1 (~13:15 UTC 11 Dec 2026, before outcomes were computed); tracks `mean_Total_C` within year-month at `r = +0.75` to `+0.81`.
+  - `A_M24`, `A_V24`, `T1`, `T2a`, `T2b`, `F`, `G`: post hoc after results were seen.
+
+## Repository Map
+
+### Scripts
+- `states.py`: 50 US states + DC FIPS lookup (`ST`: approximate population-weighted centroid lat, lon, IANA timezone) and `STD_OFFSET_H`.
+- `tides.py`: Meeus Ch. 47 Moon and Ch. 25 Sun ephemerides, GMST, ecliptic-to-equatorial conversion, rigid-Earth vector tidal acceleration (`tidal_components`, `precompute_ephem`), Legendre `P2+P3` vertical tide (`tide_ugal`), and `moon_elongation`.
+- `core.py`: Environment-configurable paths (`ATUS_DATA_DIR`, `ATUS_RAW_DIR`, `AUTHORS_GRAVITY_CSV`), consistent ATUS + exposure loader (`load`), weighted Frisch-Waugh-Lovell solver (`Model`) with Driscoll-Kraay / Newey-West Bartlett HAC (`hac_lags=14`), lag-0 date-clustered, and `year x month`-clustered SEs, finite-sample `(N-1)/(N-K)` DoF scaling, Student-t critical values, and contiguous year-month block-shift surrogate null (`[-725, -15] U [15, 725]` d per month; `centered_surrogate_p`).
+- `build.py`: Builds `exposure.npz` (`V`, `M` 12h night means 18:00–06:00 local sampled at `:30` mid-hours; `V24`, `M24` 24h local calendar-day means; `AGE` local-midnight elongation; `day0 = 2001-01-01`) and `atus.pkl` (merges ATUS Activity, Respondent, Roster, CPS; computes `onset_min` first sleep `010101` in `[18:00, 04:00)`, `onset_last_min` final diary activity if sleep, `w_raw` BLS annual weights `TUFNWGTP`/`TU20FWGT`, and `w` year-rebalanced weights normalized to mean `1.0` within each `TUYEAR`).
+- `analyze.py`: Modes `sanity` (wild year-month block-bootstrap null calibration & planted-effect recovery at `0, 10, 20 min / 50 uGal` -> `sanity_results.json`) and `real` (`P1`, `P1b`, `A_V24`, `A_M24`, secondary tests `S1`–`S5` -> `results.json`).
+- `emulate.py`: 19-term + unpenalized-intercept ridge emulator of the authors' `mean_Total_C` series; compares `local_std` vs `utc-3` 24h windows via leave-one-site-out (LOSO) RMSE across Seattle, Davis, and Ingeniero Juárez; outputs `emulated.npz` (`EM`, `SEA`, `day0`, `window_mode`) and `emulate_results.json`.
+- `audit1.py`: `TUDIARYDATE` vs `TUDIARYDAY` check, day-index alignment, single-night positive controls (Super Bowl Sunday, Election Night, Halloween), and independent PyEphem recomputation of `V`, `M`, `V24`, `M24` -> `audit1_results.json`.
+- `audit2.py`: Physical tidal component / aggregation / lag grid search against `mean_Total_C` and spectral amplitudes -> `audit2_results.json`.
+- `audit3.py`: Solar-event window grid search (`dusk->dawn`, `midnight +-3h`, `noon->next noon`, etc.) using the authors' UTC-3 timestamps -> `audit3_results.json`.
+- `audit5.py`: Tests in the authors' units (`T1` actual Seattle CSV 2020–25; `T2a` Seattle-equiv 2003–25; `T2b` per-state emulated 2003–25 across weights, ex-2020, and ages 18–25), contiguous block-shift null (`D1a`), global-shift diagnostic (`D1b`), `-7..+7 d` lag scan (`D2`), `11–45 d` bedtime spectrum (`E`, including `13.66 d` $M_f$ and local `±25%` bands), final-activity bedtime (`F`), and `S3` illumination robustness (`G`) -> `audit_results.json`.
+- `audit6.py`: Raw and within-year-month correlations of `V`, `M`, `V24`, `M24` (both `:00` on-the-hour and `:30` mid-hour sampling) against `mean_Total_C` at the three sites and against `EM` across all 51 US jurisdictions -> `audit6_results.json`.
+- `benchmark.py`: Re-derives within-person sleep-onset slopes (`min / 50 uGal`) and Full-vs-New-Moon contrasts (`min`) on the authors' public `Data_S1` (Seattle) and `Data_S2` (Toba/Qom) actigraphy datasets merged with `Data_S4`, reporting two-way subject × night clustered SEs (Cameron-Gelbach-Miller, primary), Driscoll-Kraay HAC (`L=14`), lag-0 night-clustered, and subject-clustered SEs -> `benchmark_results.json`.
+- `plot_results.py`: Generates 3-panel 300-DPI figure `summary.png` from `results.json`, `audit_results.json`, and `benchmark_results.json`.
+
+### Committed Artifacts
+- `PREREGISTRATION.md`, `README.md`, `llms.txt`, `requirements.txt`, `summary.png`, `LICENSE`
+- `results.json`, `sanity_results.json`, `audit_results.json`, `audit1_results.json`, `audit2_results.json`, `audit3_results.json`, `audit6_results.json`, `emulate_results.json`, `benchmark_results.json`
+
+## Model Specification (ATUS)
+
+- Sample: `n = 252,146` respondent-diaries across `8,068` diary dates (`2003-01-01` to `2025-12-30`); mean sleep onset `22.55h` (`22:33`), SD `92.5 min`.
+- Outcome `y`: hours after `18:00` of first `010101` ("Sleeping") episode starting in `[18:00, 04:00)` (`onset_min` in `[840, 1440)` minutes after `04:00`). Alternative outcome (`F`): `onset_last_min` (`n = 245,367`; identical in `94.3%` of diaries; excludes evening naps).
+- Controls `X`: intercept, `year x month` FE (274 observed months; Mar 18–May 9, 2020 suspended by BLS), day-of-week FE (`TUDIARYDAY`), holiday indicator (`TRHOLIDAY == 1`), state FE (`GESTFIPS`, 51 jurisdictions), 5-year age-bin FE (`TEAGE` clipped to `15..85`), sex (`TESEX == 2`), labor-force status FE (`TELFS`), children indicator (`TRCHILDNUM > 0`).
+- Weights: `w` = `w_raw` (`TUFNWGTP` if `> 0` else `TU20FWGT`) divided by within-`TUYEAR` positive mean.
+- Reported effect scale: `b * 50 * 60` = minutes of sleep-onset delay per `50 uGal` (`b * 60` for illumination `[0, 1]`).
+
+## Key Quantitative Results
+
+### ATUS Gravity Estimates
+
+| Test (`n`) | Status | Effect (min / 50 uGal) | 95% HAC CI | `se_hac` / `se_date` / `se_ym` | Block-null median (SD) | `p_surr` / `p_hac` |
+|---|---|---:|---:|---:|---:|---:|
+| `P1` 12h vertical (`252,146`) | prereg | `-0.32` | `[-1.90, +1.26]` | `0.80 / 0.79 / 0.78` | `+0.05 (0.79)` | `0.632 / 0.689` |
+| `P1b` 12h magnitude (`252,146`) | deviation 1 | `-0.41` | `[-1.63, +0.81]` | `0.62 / 0.61 / 0.64` | `+0.01 (0.61)` | `0.497 / 0.510` |
+| `A_M24` 24h unaliased mag (`252,146`) | post hoc | `-0.71` | `[-2.18, +0.76]` | `0.75 / 0.72 / 0.77` | `+0.02 (0.72)` | `0.304 / 0.342` |
+| `A_V24` 24h unaliased vert (`252,146`) | post hoc | `+1.09` | `[-7.32, +9.50]` | `4.27 / 4.43 / 4.36` | `+0.94 (4.41)` | `0.970 / 0.799` |
+| `T2a` emulated Seattle (`252,146`) | post hoc | `-0.06` | `[-2.21, +2.09]` | `1.09 / 1.11 / 1.19` | — | `— / 0.956` |
+| `T2b` emulated per-state (`252,146`) | post hoc | `-0.31` | `[-2.25, +1.63]` | `0.98 / 0.99 / 1.05` | `-0.02 (1.07)` | `0.781 / 0.754` |
+| `T2b` unweighted (`252,146`) | post hoc | `-0.15` | `[-1.52, +1.22]` | `0.70 / 0.73 / 0.74` | — | `— / 0.830` |
+| `T2b` raw BLS weights (`252,146`) | post hoc | `-0.40` | `[-2.42, +1.61]` | `1.02 / 1.03 / 1.11` | — | `— / 0.693` |
+| `T2b` excluding 2020 (`243,586`) | post hoc | `-0.45` | `[-2.42, +1.51]` | `1.00 / 1.01 / 1.06` | — | `— / 0.650` |
+| `T2b` ages 18–25 (`17,457`) | post hoc | `-3.84` | `[-11.49, +3.82]` | `3.89 / 4.07 / 4.31` | — | `— / 0.325` |
+| `T1` authors' CSV, all states (`47,116`) | post hoc | `-0.46` | `[-5.15, +4.24]` | `2.35 / 2.47 / 2.59` | — | `— / 0.846` |
+| `T1` authors' CSV, WA+OR+CA (`6,535`) | post hoc | `-1.52` | `[-15.47, +12.43]` | `6.99 / 7.17 / 7.50` | — | `— / 0.828` |
+| `T1` authors' CSV, WA only (`1,291`) | post hoc | `+5.39` | `[-19.79, +30.57]` | `12.62 / 12.82 / 12.16` | — | `— / 0.671` |
+| `F` final-activity bedtime, `EM` (`245,367`) | post hoc | `-0.43` | `[-2.43, +1.57]` | `1.02 / 1.02 / 1.09` | — | `— / 0.675` |
+
+### Original Commit `d3206b3` (As Preregistered, Before Fixes)
+- `P1` 12h vertical: `-0.37 min / 50 uGal`, date-clustered 95% CI `[-2.01, +1.26]`, per-date synodic-shift null median `-0.02` (SD `0.48`), `p_surr = 0.451`.
+- `P1b` 12h magnitude: `-0.52 min / 50 uGal`, date-clustered 95% CI `[-1.77, +0.74]`, per-date synodic-shift null median `-0.62` (SD `0.39`), `p_surr = 0.594`.
+
+### Benchmark from Authors' Public Actigraphy Data (`benchmark_results.json`, two-way subject × night 95% CIs)
+- Seattle `>= 10` participant cohorts (`AW2020`, `SS2020`, `SS2024`; `n = 4,212` nights, 90 subjects; median within-recording gravity range `36.9 uGal`):
+  - Person FE + weekend: `+24.53 min / 50 uGal` (`+9.88` to `+39.17`)
+  - Person + day-of-week + year-month FE (ATUS-style): `+23.73` (`+8.51` to `+38.95`, `p = 0.003`; HAC `+17.07` to `+30.40`; `resid_grav_sd`: `11.15` -> `10.80 uGal`)
+  - ATUS-style + moon illumination: `+22.37` (`+6.79` to `+37.95`)
+  - Standalone Full vs. New Moon illumination: `-11.67 min` (`-21.10` to `-2.25`)
+- Seattle all 5 cohorts (`n = 4,741` nights, 100 subjects, adding `SS2023` and `AW2024`):
+  - Person FE + weekend: `+16.02` (`+0.56` to `+31.49`)
+  - ATUS-style: `+13.99` (`-2.49` to `+30.46`, `p = 0.095`)
+  - ATUS-style + moon illumination: `+12.78` (`-4.20` to `+29.77`)
+  - Standalone Full vs. New Moon illumination: `-13.43 min` (`-23.82` to `-3.03`)
+- Toba/Qom (`n = 7,850` nights, 101 subjects across 7 cohorts):
+  - Person + day-of-week FE: `-10.78` (`-22.62` to `+1.06`); ATUS-style: `-9.37` (`-22.16` to `+3.43`)
+  - Excluding `Spring2017` (`n = 7,556`, authors' `>= 10` rule): `-10.88` / ATUS-style `-9.64`
+
+### Secondary Tests, Calibration, Spectrum, and Verification
+- Wild block-bootstrap calibration (`sanity_results.json`, `plant = 0`, 40 reps): `M_night` emp SD `0.60`, HAC SE `0.62`, null SD `0.61`, null median `+0.00`, surrogate & HAC false-positive rates `0.050` (`plant = +10` recovers `+9.79` with null median `+0.02`); `M_24h` emp SD `0.74`, HAC SE `0.74`. Vertical exposures are conservative (`V_night` HAC SE `0.81` vs emp SD `0.70`; `V_24h` `4.30` vs `3.54`, `0/40` false positives; `V_24h` reaches `p < 0.05` at `plant = +10` in `5/8` surrogate and `6/8` HAC reps).
+- `S1` cosinor (elongation): `29.5-d` amp `1.13 min` (peak-to-trough `2.27 min`, `p_hac = 0.003`, `p_date = 0.008`, peak `329°`); `14.8-d` amp `0.50 min` (`p_hac = 0.39`). Fixed-period `29.53 d` / `14.77 d`: `1.13 min` (`p_hac = 0.003`) / `0.48 min` (`p_hac = 0.42`).
+- `S2` gravity holding 12 moon-phase bins fixed: vertical `-0.28` (`[-1.86, +1.29]`), magnitude `+0.27` (`[-1.51, +2.05]`).
+- `S3` Full vs. New Moon illumination: year-rebalanced `-1.95 min` (95% HAC CI `[-3.33, -0.57]`, `p_hac = 0.006`); raw BLS weights `-2.06` (`p_hac = 0.006`); ex-2020 `-2.04` (`p_hac = 0.004`); unweighted `-0.97` (`p_hac = 0.048`, `p_ym = 0.08`); final-activity bedtime (excluding evening naps, `n = 245,367`) `-1.07` (95% HAC CI `[-2.47, +0.34]`, `p_hac = 0.135`).
+- `S4` ages 18–25 (`n = 17,457`): vertical `-3.39` (`[-9.80, +3.02]`), magnitude `+0.95` (`[-3.93, +5.83]`).
+- Lag scan (`-7..+7 d`): max `|t_hac|` = `0.70` (`V`), `1.09` (`M`), `1.07` (`EM`).
+- Bedtime spectrum (`11–45 d`): `29.53 d` `1.13 min` (1.7% full-band, 3.3% local `±25%` larger); `14.77 d` `0.49 min` (45% larger); `13.66 d` ($M_f$) `0.52 min` (40% larger); `27.55 d` `0.21 min` (86% larger); `27.32 d` `0.61 min` (28% larger); background median `0.45 min`, 95th pct `0.94 min`.
+- Exposure correlations with `mean_Total_C` (Seattle / Davis / Ingeniero Juárez, mid-hour, raw `[within year-month]`): `V` `+0.57 / +0.46 / +0.12` `[+0.12 / +0.13 / +0.10]`; `M` `+0.74 / +0.73 / +0.80` `[+0.77 / +0.75 / +0.81]`; `V24` `-0.42 / -0.45 / +0.15` `[-0.58 / -0.54 / +0.15]`; `M24` `+0.66 / +0.74 / +0.89` `[+0.81 / +0.84 / +0.90]`.
+- Emulator LOSO (`local_std` selected over `utc-3`, mean LOSO RMSE `3.76` vs `4.28 uGal`): `r = 0.965` Seattle, `0.992` Davis, `0.951` Ingeniero Juárez; Seattle-only fit transfers poorly (`26` and `63 uGal` RMSE at Davis and Ingeniero Juárez).
+- PyEphem check: `r = 1.000000`, RMS diff `0.002–0.016 uGal` (max `0.055 uGal`). Super Bowl Sunday positive control: `+11.4 min` (`[+5.4, +17.4]`); `July 3` and `Dec 31` have `n = 0` (no BLS interviews on July 4 / Jan 1).
+
+## Data Setup & Execution
+
+1. `pip install -r requirements.txt` (Python 3.9 pins used for the committed outputs; newer versions such as Python 3.13 / numpy 2.5 / pandas 3.0 also work, differing only in the 7th significant digit of `emulate_results.json` due to ridge conditioning).
+2. Download BLS ATUS 2003–2025 multi-year zips from `https://www.bls.gov/tus/data/datafiles-0325.htm` in a browser (BLS returns HTTP 403 to bare `curl`) and unzip into `raw/act`, `raw/resp`, `raw/rost`, `raw/cps`.
+3. Download `Data_S1_all_sleepData_Seattle.csv`, `Data_S2_all_sleepData_Tobas.csv`, and `Data_S4_meanDaily_Gravitational_variation.csv` from `guadarf/Lunar-gravity-sleep` into `data/`.
+4. Optional environment overrides: `ATUS_DATA_DIR`, `ATUS_RAW_DIR`, `AUTHORS_GRAVITY_CSV`.
+5. Run order:
+   - `python3 build.py`
+   - `python3 emulate.py`
+   - `python3 analyze.py sanity`
+   - `python3 analyze.py real`
+   - `python3 audit1.py && python3 audit2.py && python3 audit3.py && python3 audit5.py && python3 audit6.py`
+   - `python3 benchmark.py`
+   - `python3 plot_results.py`
+
+## Methodological & Writeup Revision Log
+
+1. Replaced per-date synodic-month shift null (which froze `M`'s 14.77-d spring-neap term, shifting `null_median` to `-0.62`, and broke `V`'s within-month smoothness, shrinking `null_sd` by ~42%) with a contiguous year-month block-shift null (`[-725, -15] U [15, 725]` d) and median-centered two-sided p-values.
+2. Added Driscoll-Kraay HAC (`hac_lags=14`) and `year x month`-clustered SEs for ATUS, two-way subject × night clustered SEs for longitudinal actigraphy (`benchmark.py`), finite-sample `(N-1)/(N-K)` DoF scaling, and Student-t critical values.
+3. Added unaliased 24h exposures (`V24`, `M24`), `:30` mid-hour sampling, `audit6.py`, and the `PREREGISTRATION.md` Erratum correcting Deviation 1's mislabelled `V` vs `V24` correlations.
+4. Normalized ATUS weights to mean `1.0` within each `TUYEAR` (`w`), retaining `w_raw`, unweighted, and ex-2020 checks.
+5. Unpenalized the ridge intercept in `emulate.py`, validated `local_std` vs `utc-3`, verified `day0` across `.npz` files, added `13.66 d` ($M_f$) and local-band spectrum checks, added `S3` robustness checks, persisted all audit and sanity JSONs (`sanity_results.json`), pinned exact Python 3.9 package versions, and added `summary.png`.
+
+## License
+
+Code and documentation in this repository are released under the MIT License (see `LICENSE`). The ATUS microdata (U.S. Bureau of Labor Statistics) and the authors' data files (`guadarf/Lunar-gravity-sleep`) are not included and remain under their own terms.
