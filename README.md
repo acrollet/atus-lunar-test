@@ -154,9 +154,14 @@ answer:
 
 ## Setup & Data
 
-Install dependencies:
+Install dependencies (Python 3.9; `requirements.txt` pins the exact versions that produced the committed
+outputs):
 
     pip install -r requirements.txt
+
+Newer versions also work (checked with Python 3.13, numpy 2.5, pandas 3.0), but `emulate_results.json` then
+differs from the committed file in the seventh significant digit, because the emulator's ridge fit is
+ill-conditioned.
 
 Download BLS American Time Use Survey 2003–2025 multi-year files (Activity, Respondent, Roster, ATUS-CPS)
 from https://www.bls.gov/tus/data/datafiles-0325.htm in a web browser (BLS returns HTTP 403 to bare `curl`)
@@ -221,3 +226,9 @@ updated and re-run:
    spectrum test, added `S3` illumination robustness checks and Seattle Full-vs-New contrast, restored the
    as-preregistered `d3206b3` numbers and missing `S1`/`S2`/`S4`/`29.53 d` results to the README, added
    `summary.png`, persisted all audit outputs to JSON, and removed hardcoded paths/duplicated code.
+
+## License
+
+Code and documentation in this repository are released under the MIT License (see `LICENSE`). The ATUS
+microdata (U.S. Bureau of Labor Statistics) and the authors' data files (`guadarf/Lunar-gravity-sleep`) are
+not included and remain under their own terms.

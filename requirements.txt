@@ -1,5 +1,6 @@
-numpy>=1.24
-pandas>=2.0
-scipy>=1.10
-ephem>=4.1
-matplotlib>=3.7
+# Exact versions used to generate the committed outputs (Python 3.9).
+numpy==2.0.2
+pandas==2.3.3
+scipy==1.13.1
+ephem==4.2.1
+matplotlib==3.9.4
