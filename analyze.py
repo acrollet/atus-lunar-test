@@ -88,6 +88,15 @@ def run_sanity(mod, y_real, exposures, st, rng):
     """Validate null calibration and effect recovery while preserving real ATUS serial/date structure."""
     print(f"n = {mod.n}; y SD = {y_real.std() * 60:.1f} min; n_ym = {mod.n_ym}")
     y_r_real = mod.resid(y_real)
+    OUT = dict(
+        meta=dict(
+            n=int(mod.n), n_ym=int(mod.n_ym), surrogate_B=300, seed=20261211,
+            method="wild block bootstrap: year-month residual blocks sign-flipped; planted effect added",
+            fp_surrogate="share of reps with block-surrogate p < 0.05",
+            fp_hac="share of reps with HAC p < 0.05",
+        ),
+        exposures={},
+    )
 
     def block_shuffle_y():
         """Randomly sign-flip year-month residual blocks (wild block bootstrap): preserves exact
@@ -99,22 +108,39 @@ def run_sanity(mod, y_real, exposures, st, rng):
         g = G[st, mod.di]
         Rg = 50.0
         for plant, nrep in ((0, 40), (10, 8), (20, 8)):
-            ps, effs, meds, nsds, hacs = [], [], [], [], []
+            ps, phs, effs, meds, nsds, hacs = [], [], [], [], [], []
             for _ in range(nrep):
                 ysh = block_shuffle_y() + (plant / 60.0) * (g - g.mean()) / Rg
                 r = run_exposure_test(mod, ysh, G, st, nm, rng, B=300)
                 ps.append(r["p_surrogate"])
+                phs.append(r["p_hac"])
                 effs.append(r["effect_min_per_50uGal"])
                 meds.append(r["null_median"])
                 nsds.append(r["null_sd"])
                 hacs.append(r["se_hac"])
             fp = float(np.mean(np.array(ps) < 0.05))
+            fph = float(np.mean(np.array(phs) < 0.05))
+            OUT["exposures"].setdefault(nm, {})[f"plant_{plant}"] = dict(
+                reps=int(nrep),
+                mean_effect=float(np.mean(effs)),
+                empirical_sd=float(np.std(effs)),
+                mean_se_hac=float(np.mean(hacs)),
+                mean_null_median=float(np.mean(meds)),
+                mean_null_sd=float(np.mean(nsds)),
+                frac_p_surrogate_lt_05=fp,
+                frac_p_hac_lt_05=fph,
+            )
             print(
                 f"  {nm:10s} plant={plant:2d}: recovered {np.mean(effs):+6.2f} "
                 f"(emp SD {np.std(effs):.2f}) | mean HAC SE {np.mean(hacs):.2f} | "
                 f"null median {np.mean(meds):+.2f}, null SD {np.mean(nsds):.2f} | "
-                f"frac p<0.05 = {fp:.3f}"
+                f"frac p<0.05 = {fp:.3f} (surrogate), {fph:.3f} (HAC)"
             )
+
+    out_path = core.BASE_DIR / "sanity_results.json"
+    with open(out_path, "w") as fh:
+        json.dump(OUT, fh, indent=1)
+    print(f"Saved {out_path}")
 
 
 def main():
