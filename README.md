@@ -20,8 +20,8 @@ results were seen.
 Across 252,146 US sleep diaries (2003–2025, 8,068 diary dates; mean onset 22:33, SD 93 min), we find no
 evidence of the bedtime delay seen in the Seattle data of Rodríguez Ferrante et al. (PNAS 2026). That
 benchmark is estimated here from the authors' public data rather than quoted from the paper
-(`benchmark.py`): `+24.5 min / 50 uGal` (95% HAC CI `+17.6` to `+31.4`; night-clustered `+15.4` to `+33.7`)
-in the three Seattle cohorts the paper analyzes, `+16.0` (HAC `+4.0` to `+28.0`) across all five. All
+(`benchmark.py`): `+24.5 min / 50 uGal` (95% CI `+9.9` to `+39.2`, clustered by subject and night) in the
+three Seattle cohorts the paper analyzes, `+16.0` (`+0.6` to `+31.5`) across all five. All
 population-wide ATUS estimates—using both physical tidal exposures and the authors' actual or emulated
 `mean_Total_C` series—sit near zero with Driscoll-Kraay HAC 95% CIs (`hac_lags=14`) excluding the
 preregistered `+10 min / 50 uGal` threshold (full JSON outputs in `results.json`, `audit_results.json`, and
@@ -64,19 +64,22 @@ answer:
 ### Verification & Exploratory Findings
 
 - **Benchmark from the authors' data (`benchmark_results.json`):** Within-person regression of nightly
-  actigraphic sleep onset (`Start_Time`) on the authors' `mean_Total_C` with Driscoll-Kraay HAC (`L=14`),
-  lag-0 night-clustered, and subject-clustered (`ID`) SEs:
+  actigraphic sleep onset (`Start_Time`) on the authors' `mean_Total_C`. Intervals below are two-way
+  clustered by subject (`ID`) and night (Cameron-Gelbach-Miller), because repeated nights from the same
+  person are the main dependence in actigraphy and nights are shared across people. Driscoll-Kraay HAC
+  (`L=14`) intervals are narrower for Seattle (e.g. `+17.07` to `+30.40` for the ATUS-style row) because they
+  do not account for within-person correlation beyond 14 days; all four SE types are in the JSON.
   - Seattle cohorts with `>= 10` participants (the paper's criterion: `AW2020`, `SS2020`, `SS2024`;
-    `n = 4,212` nights, 90 subjects): `+24.53 min / 50 uGal` (95% HAC CI `+17.64` to `+31.41`; night-clustered
-    `+15.40` to `+33.66`) with person FE + weekend; with ATUS-style controls (person, day-of-week, and
-    year-month FE) **`+23.73`** (HAC `+17.07` to `+30.40`, `se_id = 8.36`); adding moon illumination
-    **`+22.37`** (HAC `+14.07` to `+30.66`).
-  - All five Seattle cohorts (`n = 4,741`, 100 subjects, including `SS2023` and `AW2024`): `+16.02` (HAC
-    `+4.03` to `+28.02`); ATUS-style **`+13.99`** (HAC `+1.35` to `+26.62`; subject-clustered `SE = 8.73`,
-    `p = 0.112`); adding moon illumination **`+12.78`** (HAC `-0.75` to `+26.31`).
-  - Toba/Qom (`n = 7,850`, 101 subjects): **`-10.78`** (HAC `-25.18` to `+3.62`) with person + day-of-week
-    FE; ATUS-style **`-9.37`** (HAC `-23.55` to `+4.82`); excluding `Spring2017` (as the authors do,
-    `n = 7,556`): `-10.88` / ATUS-style `-9.64`—the opposite sign.
+    `n = 4,212` nights, 90 subjects): `+24.53 min / 50 uGal` (95% CI `+9.88` to `+39.17`) with person FE +
+    weekend; with ATUS-style controls (person, day-of-week, and year-month FE) **`+23.73`** (`+8.51` to
+    `+38.95`, `p = 0.003`); adding moon illumination **`+22.37`** (`+6.79` to `+37.95`).
+  - All five Seattle cohorts (`n = 4,741`, 100 subjects, including `SS2023` and `AW2024`): `+16.02` (`+0.56`
+    to `+31.49`); ATUS-style **`+13.99`** (`-2.49` to `+30.46`, `p = 0.095`); adding moon illumination
+    **`+12.78`** (`-4.20` to `+29.77`). Across all cohorts the authors' own Seattle estimate is not
+    distinguishable from zero once seasonal controls are added.
+  - Toba/Qom (`n = 7,850`, 101 subjects): **`-10.78`** (`-22.62` to `+1.06`) with person + day-of-week FE;
+    ATUS-style **`-9.37`** (`-22.16` to `+3.43`); excluding `Spring2017` (as the authors do, `n = 7,556`):
+    `-10.88` / ATUS-style `-9.64`—the opposite sign, though not significant.
   - Because Seattle's slope barely changes under `year x month` FE (`resid_grav_sd` shifts only from `11.15`
     to `10.80 uGal`), the ATUS models test the same sub-monthly variation. The median gravity range within
     one Seattle recording is `36.9 uGal`, so "per 50 uGal" is a mild extrapolation in both datasets.
@@ -116,7 +119,7 @@ answer:
 - **Moon phase (`S3`, same signal as `S1`'s 29.5-d term):** On the preregistered first-evening-sleep
   outcome, Full vs. New Moon shows `-1.95 min` (95% HAC CI `-3.33` to `-0.57`, `p_hac = 0.006`): bedtimes
   run slightly later near New Moon. That is the same sign as the Full-vs-New contrast in the authors' own
-  Seattle data (`-11.67 min`, HAC CI `-22.23` to `-1.12`, in the three analyzed cohorts; `-13.43 min` across
+  Seattle data (`-11.67 min`, 95% CI `-21.10` to `-2.25`, in the three analyzed cohorts; `-13.43 min` across
   all five; `benchmark_results.json`) at about one-sixth the size, and opposite to the "later before Full
   Moon" pattern in the same group's 2021 paper (Casiraghi et al., *Science Advances*). The estimate keeps
   its sign in every specification, but its magnitude depends on specification: raw BLS weights `-2.06`
@@ -139,9 +142,10 @@ answer:
   (`1–2 min`) objective actigraphy shifts. Additionally, `year x month` fixed effects intentionally remove
   the `~13.6 uGal` annual/seasonal component of the authors' Seattle series (though `benchmark.py` shows
   Seattle's `+23.7 min` slope survives `year x month` FE).
-- **Benchmark uncertainty:** The Seattle benchmark is itself imprecise. Its all-cohort, ATUS-style lower
-  bound (`+1.35` HAC, `+4.0` night-clustered) overlaps or sits just above the national upper bounds (`+1.6`
-  to `+2.1` for `T2`, `+4.2` for `T1`).
+- **Benchmark uncertainty:** The Seattle benchmark is itself imprecise. In the three analyzed cohorts its
+  ATUS-style 95% CI (`+8.5` to `+39.0`) lies entirely above the national ATUS intervals (upper bounds `+1.6`
+  to `+2.1` for `T2`, `+4.2` for `T1`). Across all five cohorts the CI (`-2.5` to `+30.5`) includes zero and
+  overlaps them.
 - **Per-state emulator:** `T2b` rests on a 19-term ridge fit to three sites, two of them at nearly the same
   longitude. A Seattle-only fit transfers poorly (RMSE `26` and `63 uGal` at Davis and Ingeniero Juárez,
   against `1.9` at Seattle), so accuracy at other US latitudes and longitudes is untested. `T1` (the
@@ -180,7 +184,7 @@ paths via environment variables:
     python3 emulate.py       # emulator validation (local vs UTC-3 day) + emulated.npz -> emulate_results.json
     python3 audit5.py        # authors'-units tests, block/gshift nulls, lag scan, spectrum, alt. bedtime, S3 check -> audit_results.json
     python3 audit6.py        # night vs 24h exposures against the authors' series, raw and within month -> audit6_results.json
-    python3 benchmark.py     # Seattle / Toba-Qom effect sizes (HAC, date, subject SEs) -> benchmark_results.json
+    python3 benchmark.py     # Seattle / Toba-Qom effect sizes (two-way subject x night, HAC, date, subject SEs) -> benchmark_results.json
     python3 plot_results.py  # 3-panel summary figure -> summary.png
 
 `audit2.py`, `audit3.py`, `emulate.py`, `audit6.py`, and `benchmark.py` need only the authors' files, not
@@ -198,7 +202,9 @@ updated and re-run:
    p-values.
 2. **Cross-day serial correlation & DoF (`core.py`, `analyze.py`, `audit5.py`, `benchmark.py`):** Added
    Driscoll-Kraay / Newey-West HAC SEs (`hac_lags=14`) and `year x month`-clustered SEs alongside lag-0
-   date-clustered SEs, finite-sample `(N-1)/(N-K)` DoF scaling, and Student-$t$ critical values.
+   date-clustered SEs, finite-sample `(N-1)/(N-K)` DoF scaling, and Student-$t$ critical values. For the
+   actigraphy benchmark, where people contribute many nights, the primary intervals are two-way clustered
+   by subject and night.
 3. **12-hour diurnal aliasing & exposure-correlation erratum (`build.py`, `analyze.py`, `audit6.py`, `PREREGISTRATION.md`):**
    Added unaliased 24-hour full-day exposures (`V24`, `M24`) and centered nightly sampling on local midnight
    via `:30` mid-hour points. `audit6.py` showed that Deviation 1's `-0.42 / -0.43 / +0.19` correlations
