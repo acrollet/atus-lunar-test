@@ -148,12 +148,14 @@ def main():
         f"onset mean {y_real.mean() + 18:.2f}h SD {y_real.std() * 60:.0f} min"
     )
 
-    # P1 (note: 12h night-mean vertical is dominated by 14.19-d O1 alias & negatively correlated
-    # with the authors' US series, so evaluate refutation two-sided against +-10 min/50uGal)
+    # P1 (note: 12h night-mean vertical is dominated by the 14.19-d O1 alias and is essentially
+    # uncorrelated with the authors' series within year-month (audit6.py), so it carries no sign
+    # prediction; evaluate two-sided against +-10 min/50uGal)
     P1 = run_exposure_test(mod, y_real, V, st, "P1 vertical (prereg, 12h night)", rng, two_sided_refute=True)
     P1["note"] = (
-        "12h night-mean signed vertical tide aliases diurnal O1 into 14.19d and correlates "
-        "negatively with authors' US series; two-sided +-10 threshold applied."
+        "12h night-mean signed vertical tide aliases diurnal O1 into 14.19d and is essentially "
+        "uncorrelated with the authors' series within year-month (audit6.py), so it carries no sign "
+        "prediction; two-sided +-10 threshold applied."
     )
     P1b = run_exposure_test(mod, y_real, M, st, "P1b magnitude (deviation 1, 12h night)", rng)
     apply_holm([P1, P1b])

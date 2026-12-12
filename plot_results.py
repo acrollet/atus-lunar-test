@@ -1,5 +1,5 @@
 """Generate publication-quality 3-panel summary figure (summary.png) from
-results.json, audit_results.json, and pnas_rerun_results.json."""
+results.json, audit_results.json, and benchmark_results.json."""
 import json
 import numpy as np
 import matplotlib
@@ -13,7 +13,11 @@ import core
 def main():
     res = json.load(open(core.BASE_DIR / "results.json"))
     aud = json.load(open(core.BASE_DIR / "audit_results.json"))
-    pnas = json.load(open(core.BASE_DIR / "pnas_rerun_results.json"))
+    bench = json.load(open(core.BASE_DIR / "benchmark_results.json"))
+    atus_key = "person FE + day-of-week + year-month FE (ATUS-style)"
+    sea3 = bench["seattle_gravity"]["cohorts with >= 10 participants"][atus_key]
+    sea5 = bench["seattle_gravity"]["all cohorts"][atus_key]
+    toba = bench["toba_qom_gravity"]["all cohorts"][atus_key]
 
     plt.rcParams.update({
         "font.family": "sans-serif",
@@ -40,17 +44,11 @@ def main():
     rows = [
         ("header", "PNAS 2026 human cohorts (with year×month FE)"),
         ("item", "Seattle main 3 cohorts (n=4,212)",
-         pnas["Seattle_main3_cohorts"]["models"]["id_dow_ym_fe"]["effect"],
-         pnas["Seattle_main3_cohorts"]["models"]["id_dow_ym_fe"]["lo"],
-         pnas["Seattle_main3_cohorts"]["models"]["id_dow_ym_fe"]["hi"], C_PNAS, "s"),
+         sea3["effect"], sea3["lo"], sea3["hi"], C_PNAS, "s"),
         ("item", "Seattle all 5 cohorts (n=4,741)",
-         pnas["Seattle_all5_cohorts"]["models"]["id_dow_ym_fe"]["effect"],
-         pnas["Seattle_all5_cohorts"]["models"]["id_dow_ym_fe"]["lo"],
-         pnas["Seattle_all5_cohorts"]["models"]["id_dow_ym_fe"]["hi"], C_PNAS, "s"),
+         sea5["effect"], sea5["lo"], sea5["hi"], C_PNAS, "s"),
         ("item", "Toba/Qom all 7 cohorts (n=7,850)",
-         pnas["Tobas_all7_cohorts"]["models"]["id_dow_ym_fe"]["effect"],
-         pnas["Tobas_all7_cohorts"]["models"]["id_dow_ym_fe"]["lo"],
-         pnas["Tobas_all7_cohorts"]["models"]["id_dow_ym_fe"]["hi"], C_PNAS, "s"),
+         toba["effect"], toba["lo"], toba["hi"], C_PNAS, "s"),
 
         ("header", "ATUS national sample (2003–2025, n=252,146)"),
         ("item", "P1: 12h vertical (prereg)",
@@ -186,10 +184,14 @@ def main():
     s3_all = aud["G S3 illumination (year-rebalanced weights)"]["effect"]
     s3_alt = aud["G S3 illumination (final-activity bedtime)"]["effect"]
     s3_alt_p = aud["G S3 illumination (final-activity bedtime)"]["p_hac"]
+    s3_sea = bench["seattle_illumination"]["cohorts with >= 10 participants"]["effect"]
     axC.text(
         0.98, 0.96,
-        f"S3 Full vs New Moon:\n{s3_all:+.2f} min (all) → {s3_alt:+.2f} min\n(no evening naps, p={s3_alt_p:.2f})",
-        transform=axC.transAxes, ha="right", va="top", fontsize=7.5,
+        f"S3 Full vs New Moon:\n"
+        f"ATUS {s3_all:+.2f} → {s3_alt:+.2f} min\n"
+        f"(no naps, p={s3_alt_p:.2f})\n"
+        f"Seattle: {s3_sea:+.1f} min",
+        transform=axC.transAxes, ha="right", va="top", fontsize=7.3,
         bbox=dict(boxstyle="round,pad=0.3", facecolor="#F8F9F9", edgecolor="#CCCCCC", lw=0.7),
     )
     axC.set_title("C. ATUS bedtime lunar spectrum (11–45 d)", loc="left", fontsize=10.5, fontweight="bold", pad=8)
