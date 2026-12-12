@@ -97,10 +97,13 @@ answer:
   days on leave-one-site-out validation (mean LOSO RMSE `3.76` vs `4.28 uGal`; LOSO `r = 0.965` Seattle,
   `0.992` Davis, `0.951` Ingeniero Juárez; on 2020–25 ATUS dates, `r = 0.992` Seattle-equiv and `0.960`
   per-state).
-- **Wild block-bootstrap calibration (`analyze.py sanity`):** Under `plant = 0` (40 reps), empirical SD,
-  HAC SE, and block-surrogate SD closely agree across all four exposures (`M_night`: emp SD `0.60`, HAC SE
-  `0.62`, null SD `0.63`, null median `-0.01`, false-positive rate `0.025`; `plant = +10` recovers `+9.93`
-  with null median `+0.14`). This output is printed, not saved to JSON.
+- **Wild block-bootstrap calibration (`sanity_results.json`):** Under `plant = 0` (40 reps), empirical SD,
+  HAC SE, and block-surrogate SD agree for `M_night` (emp SD `0.60`, HAC SE `0.62`, null SD `0.61`, null
+  median `+0.00`, surrogate false-positive rate `0.050`; `plant = +10` recovers `+9.79` with null median
+  `+0.02`) and `M_24h` (emp SD `0.74`, HAC SE `0.74`). The vertical exposures are conservative: HAC SE `0.81`
+  vs emp SD `0.70` for `V_night`, `4.30` vs `3.54` for `V_24h`, with no false positives in 40 reps. `V_24h`
+  has the least power: a planted `+10` reaches `p < 0.05` in only 5 of 8 reps (surrogate) or 6 of 8 (HAC), so the `A_V24` row
+  is the weakest test of the `+10` threshold.
 - **Preregistered secondary tests (`results.json`):**
   - `S1` cosinor on lunar elongation: the 29.5-d term has amplitude `1.13 min` (peak-to-trough `2.27 min`;
     `p_hac = 0.003`, `p_date = 0.008`), with latest bedtimes at elongation `329°` (~2.5 days before New
@@ -173,7 +176,7 @@ paths via environment variables:
 ## Running
 
     python3 build.py           # per-state nightly & 24h tidal exposures + atus.pkl (no outcomes)
-    python3 analyze.py sanity  # wild-block-bootstrap calibration & planted-effect recovery
+    python3 analyze.py sanity  # wild-block-bootstrap calibration & planted-effect recovery -> sanity_results.json
     python3 analyze.py real    # analysis -> results.json
 
 ## Audit, Benchmark & Plotting Scripts

@@ -1,0 +1,141 @@
+{
+ "meta": {
+  "n": 252146,
+  "n_ym": 274,
+  "surrogate_B": 300,
+  "seed": 20261211,
+  "method": "wild block bootstrap: year-month residual blocks sign-flipped; planted effect added",
+  "fp_surrogate": "share of reps with block-surrogate p < 0.05",
+  "fp_hac": "share of reps with HAC p < 0.05"
+ },
+ "exposures": {
+  "V_night": {
+   "plant_0": {
+    "reps": 40,
+    "mean_effect": -0.03148207378528483,
+    "empirical_sd": 0.6995655001466232,
+    "mean_se_hac": 0.8050498062821806,
+    "mean_null_median": -0.014562281415917944,
+    "mean_null_sd": 0.7955353666103445,
+    "frac_p_surrogate_lt_05": 0.0,
+    "frac_p_hac_lt_05": 0.0
+   },
+   "plant_10": {
+    "reps": 8,
+    "mean_effect": 10.19292705982792,
+    "empirical_sd": 0.31907103762470007,
+    "mean_se_hac": 0.8081157538243802,
+    "mean_null_median": -0.011156362808914425,
+    "mean_null_sd": 0.9144075155600735,
+    "frac_p_surrogate_lt_05": 1.0,
+    "frac_p_hac_lt_05": 1.0
+   },
+   "plant_20": {
+    "reps": 8,
+    "mean_effect": 19.614497326326898,
+    "empirical_sd": 1.029824607411665,
+    "mean_se_hac": 0.8051018176602968,
+    "mean_null_median": -0.010952529330701035,
+    "mean_null_sd": 1.1419007339875038,
+    "frac_p_surrogate_lt_05": 1.0,
+    "frac_p_hac_lt_05": 1.0
+   }
+  },
+  "M_night": {
+   "plant_0": {
+    "reps": 40,
+    "mean_effect": 0.0017497984607243388,
+    "empirical_sd": 0.602946652669957,
+    "mean_se_hac": 0.6192534589811153,
+    "mean_null_median": 0.0004164327915385065,
+    "mean_null_sd": 0.6123875900903826,
+    "frac_p_surrogate_lt_05": 0.05,
+    "frac_p_hac_lt_05": 0.05
+   },
+   "plant_10": {
+    "reps": 8,
+    "mean_effect": 9.790440391181345,
+    "empirical_sd": 1.1589814192674146,
+    "mean_se_hac": 0.6140556643584144,
+    "mean_null_median": 0.015427271490595746,
+    "mean_null_sd": 0.7290978476513734,
+    "frac_p_surrogate_lt_05": 1.0,
+    "frac_p_hac_lt_05": 1.0
+   },
+   "plant_20": {
+    "reps": 8,
+    "mean_effect": 20.25217110331006,
+    "empirical_sd": 0.8603337624872543,
+    "mean_se_hac": 0.6171985483250698,
+    "mean_null_median": 0.09752685543346779,
+    "mean_null_sd": 0.9818178608231314,
+    "frac_p_surrogate_lt_05": 1.0,
+    "frac_p_hac_lt_05": 1.0
+   }
+  },
+  "V_24h": {
+   "plant_0": {
+    "reps": 40,
+    "mean_effect": -0.6300981619034122,
+    "empirical_sd": 3.5421415908034617,
+    "mean_se_hac": 4.296564174515784,
+    "mean_null_median": 0.08427527627298237,
+    "mean_null_sd": 4.443964861120959,
+    "frac_p_surrogate_lt_05": 0.0,
+    "frac_p_hac_lt_05": 0.0
+   },
+   "plant_10": {
+    "reps": 8,
+    "mean_effect": 10.54734158328827,
+    "empirical_sd": 4.127659850715152,
+    "mean_se_hac": 4.268426123182659,
+    "mean_null_median": 0.28980280805349423,
+    "mean_null_sd": 4.53651519660302,
+    "frac_p_surrogate_lt_05": 0.625,
+    "frac_p_hac_lt_05": 0.75
+   },
+   "plant_20": {
+    "reps": 8,
+    "mean_effect": 19.626385790365592,
+    "empirical_sd": 3.5847170968451896,
+    "mean_se_hac": 4.299193552694178,
+    "mean_null_median": 0.9326065561349491,
+    "mean_null_sd": 4.578585166418669,
+    "frac_p_surrogate_lt_05": 1.0,
+    "frac_p_hac_lt_05": 1.0
+   }
+  },
+  "M_24h": {
+   "plant_0": {
+    "reps": 40,
+    "mean_effect": -0.32428464412209435,
+    "empirical_sd": 0.7383919126200442,
+    "mean_se_hac": 0.73992917914949,
+    "mean_null_median": 0.004850802096267217,
+    "mean_null_sd": 0.7338736569441595,
+    "frac_p_surrogate_lt_05": 0.075,
+    "frac_p_hac_lt_05": 0.075
+   },
+   "plant_10": {
+    "reps": 8,
+    "mean_effect": 10.014195730666486,
+    "empirical_sd": 0.8607518693715968,
+    "mean_se_hac": 0.7403630083386665,
+    "mean_null_median": 0.03715533824124897,
+    "mean_null_sd": 0.8345197400429141,
+    "frac_p_surrogate_lt_05": 1.0,
+    "frac_p_hac_lt_05": 1.0
+   },
+   "plant_20": {
+    "reps": 8,
+    "mean_effect": 20.811468319571652,
+    "empirical_sd": 1.0952947836398785,
+    "mean_se_hac": 0.7403872743380386,
+    "mean_null_median": 0.03472606598701261,
+    "mean_null_sd": 1.0618022143013723,
+    "frac_p_surrogate_lt_05": 1.0,
+    "frac_p_hac_lt_05": 1.0
+   }
+  }
+ }
+}
